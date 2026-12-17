@@ -36,17 +36,13 @@ medium 与 heavy 是 analyst-research 同 skill 内的姐妹模式，分别覆�
 cwd 切到项目根后跑：
 
 ```bash
-SKILL_ROOT="${SKILL_ROOT:-$(find ~/.claude/plugins -type d -path '*market-research-skills/skills/analyst-research' | head -1)}"
+SKILL_ROOT="<你加载的 SKILL.md 所在文件夹的绝对路径>"
 mkdir -p pdfs && \
 cp "$SKILL_ROOT/references/_quarto-light.yml" _quarto.yml && \
 touch hypothesis.md research.md outline.md draft.qmd
 ```
 
-If the plugin path lookup fails (e.g., installed via clone-and-symlink instead of plugin marketplace), fall back to:
-
-```bash
-cp ~/.claude/skills/analyst-research/references/_quarto-light.yml _quarto.yml
-```
+`SKILL_ROOT` 由你填实际路径：各终端（Claude Code、Codex 等）和各种装法的位置不同，不要套用固定路径。
 
 不创建 `_state.md`、不创建项目级 `CLAUDE.md`、不创建 retrospective、不创建图表 / scripts 子目录。
 

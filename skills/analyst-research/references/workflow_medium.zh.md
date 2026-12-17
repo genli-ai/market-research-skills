@@ -12,7 +12,7 @@ light 与 heavy 是同 skill 内的姐妹模式，分别处理 5 页内决策备
 
 ### 第 0 步：宣告
 
-向用户简短确认：「我已读完 `~/.claude/skills/analyst-research/references/workflow.md` 与 `report_style_spec.md`，准备启动 analyst-research 8 步流程。」
+向用户简短确认：「我已读完 `references/workflow_medium.md` 与 `report_style_spec.md`，准备启动 analyst-research 8 步流程。」
 
 ### 第 1 步：onboarding 问题（一次 4 题，问完锁定不再追问）
 
@@ -48,10 +48,12 @@ light 与 heavy 是同 skill 内的姐妹模式，分别处理 5 页内决策备
 cwd 切到项目根后跑：
 
 ```bash
+SKILL_ROOT="<你加载的 SKILL.md 所在文件夹的绝对路径>"
 mkdir -p 1_topic 2_research/pdfs 2_research/_process \
          3_outline 4_data/1_raw 4_data/2_processed \
-         5_scripts 6_figures 7_draft && \
-cp ~/.claude/skills/analyst-research/references/_quarto-medium.yml _quarto.yml && \
+         5_scripts 6_figures 7_draft analyst-research/scripts && \
+cp "$SKILL_ROOT/references/_quarto-medium.yml" _quarto.yml && \
+cp "$SKILL_ROOT/scripts/chart_template.py" analyst-research/scripts/ && \
 touch _state.md CLAUDE.md
 ```
 
@@ -67,8 +69,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_RAW = PROJECT_ROOT / "4_data" / "1_raw"
 DATA_PROC = PROJECT_ROOT / "4_data" / "2_processed"
 FIGURES = PROJECT_ROOT / "6_figures"
-
-SKILL_SCRIPTS = Path.home() / ".claude" / "skills" / "analyst-research" / "scripts"
+# 用脚手架那步复制进来的副本，skill 更新不会弄坏本项目
+SKILL_SCRIPTS = PROJECT_ROOT / "analyst-research" / "scripts"
 sys.path.insert(0, str(SKILL_SCRIPTS))
 
 import chart_template
@@ -523,7 +525,7 @@ git tag v1.0                                # 定稿打 tag
 
 ## 四、文档与图表规范
 
-medium 与 heavy 共享同一份视觉规范（实文件均在 `~/.claude/skills/analyst-research/references/report_style_spec.md`）：
+medium 与 heavy 共享同一份视觉规范（实文件是本 skill 文件夹里的 `references/report_style_spec.md`）：
 
 - 文档版式：§一
 - 图表设计原则：§二
@@ -837,7 +839,7 @@ medium **不强制逐节复盘**（heavy 是逐节追加 + 项目收尾一次性
 
 ### 沿用默认
 
-文风、标点、引用见 `~/.claude/skills/analyst-research/references/workflow.md §五`；文档版式见 `references/report_style_spec.md §一`；图表制作见 spec §二 / §三；YAML / 字体 / 调色板默认值见 spec §五。**全部继承不复述**。
+文风、标点、引用见 `references/workflow_medium.md §5`；文档版式见 `references/report_style_spec.md §一`；图表制作见 spec §二 / §三；YAML / 字体 / 调色板默认值见 spec §五。**全部继承不复述**。
 
 ### 本项目重申的红线
 

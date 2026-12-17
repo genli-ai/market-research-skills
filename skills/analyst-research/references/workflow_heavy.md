@@ -34,7 +34,8 @@ Two arrival paths, same end state: the project root has a complete `analyst-rese
 A. **skill-load scenario** (skill active): wholesale copy, one line:
 
 ```bash
-cp -r ~/.claude/skills/analyst-research <project root>/
+SKILL_ROOT="<absolute path of the folder holding the SKILL.md you loaded>"
+cp -r "$SKILL_ROOT" <project root>/
 ```
 
 B. **direct-copy scenario** (no skill): the user manually copies the `analyst-research/` folder into the new project root (drag or `cp -r`).

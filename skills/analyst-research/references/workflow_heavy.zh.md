@@ -32,7 +32,8 @@
 A. **skill 加载场景**（`analyst-research` skill 已激活）：整体拷贝，命令一行：
 
 ```bash
-cp -r ~/.claude/skills/analyst-research <项目根>/
+SKILL_ROOT="<你加载的 SKILL.md 所在文件夹的绝对路径>"
+cp -r "$SKILL_ROOT" <项目根>/
 ```
 
 B. **直接拷贝场景**（无 skill）：用户手动把 `analyst-research/` 文件夹整体拷到新项目根目录（拖拽或 `cp -r`）。

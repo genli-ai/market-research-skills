@@ -6,6 +6,17 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-17
+
+### Fixed
+
+- `analyst-research`: setup steps no longer assume the skill lives in `~/.claude/skills/analyst-research`. With a plugin install that folder does not exist, so copying the templates (medium, heavy) and loading the chart template (medium) failed. The steps now use the folder the skill was actually loaded from, which also covers Codex and other terminals.
+
+### Changed
+
+- `analyst-research` medium mode copies `chart_template.py` into the project, as heavy mode already did, so updating the skill cannot break an existing project.
+- `ai-team-lead`: one added note for when Gemini leads: run the scripts outside its sandbox.
+
 ## [1.8.0] - 2026-12-17
 
 ### Added
@@ -264,6 +275,17 @@ If you had `light-research` installed via this plugin marketplace at v0.5.0, upg
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
 ## [未发布]
+
+## [1.8.1] - 2026-12-17
+
+### 修复
+
+- `analyst-research`：开工步骤不再假定 skill 装在 `~/.claude/skills/analyst-research`。用插件安装时没有这个文件夹，复制模板（medium、heavy）和加载画图模板（medium）都会失败。现在改用实际加载 skill 的那个文件夹，Codex 等其他终端也适用。
+
+### 变更
+
+- `analyst-research` 的 medium 模式把 `chart_template.py` 复制进项目（heavy 本来就这样），以后更新 skill 不会弄坏已有项目。
+- `ai-team-lead`：补了一句 Gemini 牵头时的说明：脚本要在它的沙箱外运行。
 
 ## [1.8.0] - 2026-12-17
 

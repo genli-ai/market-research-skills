@@ -10,7 +10,7 @@
 |---|---|---|---|
 | Claude | 你和你的子代理 | Codex | |
 | Codex | 你和你的子代理；用户点名 Claude，或你试了两次没解决，用 `ask_claude.py work` | Claude：`ask_claude.py review`；Claude 写的由你审 | 脚本要联网，还要写 `~/.config/ai-team-lead/`，在沙箱里会失败：申请到沙箱外运行 |
-| Gemini | 交给 Claude（`ask_claude.py work`），没有 Claude 就交给 Codex（`mcast.py run work`）；一两处小改动你自己来 | 没写的那一家；只有一家时你自己审 | 你的周额度通常最少：统筹和写中文留给自己，重活交出去 |
+| Gemini | 交给 Claude（`ask_claude.py work`），没有 Claude 就交给 Codex（`mcast.py run work`）；一两处小改动你自己来 | 没写的那一家；只有一家时你自己审 | 你的周额度通常最少：统筹和写中文留给自己，重活交出去。脚本在沙箱里打不开，直接申请到沙箱外运行 |
 
 - 不要用脚本请你自己那一家：你是 Gemini 就不用 `ask_gemini.py`，自己搜、自己写。例外是 Codex 画图，或者要一个没看过这段对话的新眼睛。
 - 分工表里，凡是写着“Claude 定方案、合并、核对、定稿”的，都是总工程师的活，归你。

@@ -36,17 +36,13 @@ Items NOT asked (locked by default; the AI must not proactively ask):
 With cwd at the project root, run:
 
 ```bash
-SKILL_ROOT="${SKILL_ROOT:-$(find ~/.claude/plugins -type d -path '*market-research-skills/skills/analyst-research' | head -1)}"
+SKILL_ROOT="<absolute path of the folder holding the SKILL.md you loaded>"
 mkdir -p pdfs && \
 cp "$SKILL_ROOT/references/_quarto-light.yml" _quarto.yml && \
 touch hypothesis.md research.md outline.md draft.qmd
 ```
 
-If the plugin-path lookup fails (e.g. installed via clone-and-symlink instead of the plugin marketplace), fall back to:
-
-```bash
-cp ~/.claude/skills/analyst-research/references/_quarto-light.yml _quarto.yml
-```
+Fill in `SKILL_ROOT` yourself: it differs by terminal (Claude Code, Codex, ...) and by install method, so do not guess a fixed path.
 
 Do not create `_state.md`, a project-level `CLAUDE.md`, a retrospective, or chart / scripts subfolders.
 

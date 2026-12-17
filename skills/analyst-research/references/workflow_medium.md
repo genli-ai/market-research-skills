@@ -49,10 +49,12 @@ Briefly confirm: "I have read the medium mode `references/workflow_medium.md` an
 With cwd at the project root, run:
 
 ```bash
+SKILL_ROOT="<absolute path of the folder holding the SKILL.md you loaded>"
 mkdir -p 1_topic 2_research/pdfs 2_research/_process \
          3_outline 4_data/1_raw 4_data/2_processed \
-         5_scripts 6_figures 7_draft && \
-cp ~/.claude/skills/analyst-research/references/_quarto-medium.yml _quarto.yml && \
+         5_scripts 6_figures 7_draft analyst-research/scripts && \
+cp "$SKILL_ROOT/references/_quarto-medium.yml" _quarto.yml && \
+cp "$SKILL_ROOT/scripts/chart_template.py" analyst-research/scripts/ && \
 touch _state.md CLAUDE.md
 ```
 
@@ -69,8 +71,8 @@ DATA_RAW = PROJECT_ROOT / "4_data" / "1_raw"
 DATA_PROC = PROJECT_ROOT / "4_data" / "2_processed"
 FIGURES = PROJECT_ROOT / "6_figures"
 
-# Point this at the analyst-research scripts/ folder (plugin install or dev clone)
-SKILL_SCRIPTS = Path.home() / ".claude" / "skills" / "analyst-research" / "scripts"
+# The copy made by the scaffold step, so a skill update cannot break this project
+SKILL_SCRIPTS = PROJECT_ROOT / "analyst-research" / "scripts"
 sys.path.insert(0, str(SKILL_SCRIPTS))
 
 import chart_template
@@ -526,7 +528,7 @@ git tag v1.0                                # tag the final
 
 ## 4. Document & chart standards
 
-medium and heavy share one visual spec (file at `~/.claude/skills/analyst-research/references/report_style_spec.md`):
+medium and heavy share one visual spec (file at `references/report_style_spec.md` in this skill's folder):
 
 - document layout: §1
 - chart design principles: §2

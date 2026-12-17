@@ -113,11 +113,11 @@ heavy 模式的 Quarto 模板来自 `report_style_spec.md §5.1`（无独立 `_q
 
 ## 项目脚手架在 skill 之外
 
-skill 在 `~/.claude/plugins/.../analyst-research/` 里保持只读。各项目产物落在用户项目目录。
+skill 在自己的安装文件夹里保持只读。各项目产物落在用户项目目录。
 
 **light**：skill 只建 `_quarto.yml`（拷自 `_quarto-light.yml`）与一个工作文件，无子目录。
 
-**medium**：建 `_quarto.yml`（拷自 `_quarto-medium.yml`）、`5_scripts/_path.py`（注入 sys.path 以加载 `chart_template`）、最小编号目录。
+**medium**：建 `_quarto.yml`（拷自 `_quarto-medium.yml`）、`analyst-research/scripts/` 里的 `chart_template.py` 副本、`5_scripts/_path.py`（注入 sys.path 以加载它）、最小编号目录。
 
 **heavy**：把整个 `analyst-research/` 文件夹拷进项目根作本地工作副本，再建完整 10 编号目录脚手架（见 `workflow_heavy.md §11`）。这让项目级覆盖（调色板、字体、领域约定）住在本地副本里，不污染 skill。
 

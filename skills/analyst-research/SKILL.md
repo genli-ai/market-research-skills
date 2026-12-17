@@ -127,11 +127,11 @@ If you start a project in `light` and find it needs more depth, re-trigger the s
 
 ## Project scaffold lives outside the skill
 
-The skill stays read-only in `~/.claude/plugins/.../analyst-research/`. Per-project artifacts live in the user's project directory.
+The skill stays read-only in its install folder. Per-project artifacts live in the user's project directory.
 
 For **light mode**, the skill creates only `_quarto.yml` (copied from `_quarto-light.yml`) and a single working file in the project. No subfolders.
 
-For **medium mode**, the skill creates `_quarto.yml` (from `_quarto-medium.yml`), `5_scripts/_path.py` (sys.path injector to load `chart_template`), and minimal numbered output directories.
+For **medium mode**, the skill creates `_quarto.yml` (from `_quarto-medium.yml`), a project copy of `chart_template.py` in `analyst-research/scripts/`, `5_scripts/_path.py` (sys.path injector to load it), and minimal numbered output directories.
 
 For **heavy mode**, the skill copies the entire `analyst-research/` folder into the project root as a local working copy, then creates the full 10-numbered-directory scaffold per `workflow_heavy.md §11`. This lets project-level overrides (palette, fonts, domain conventions) live in the local copy without polluting the skill.
 
