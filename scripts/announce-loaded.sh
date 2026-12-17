@@ -23,12 +23,12 @@ fi
 
 case "${SOURCE}" in
   compact|resume)
-    ANNOUNCE="market-research-skills plugin still loaded after ${SOURCE}. Skills available: verifying / topic-brief / analyst-research (3 modes: light / medium / heavy)."
+    ANNOUNCE="market-research-skills plugin still loaded after ${SOURCE}. Skills available: verifying / topic-brief / analyst-research (3 modes: light / medium / heavy) / local-vault / ai-team-lead."
     ;;
   startup|clear|*)
-    ANNOUNCE="market-research-skills plugin loaded (v0.6.0).
+    ANNOUNCE="market-research-skills plugin loaded.
 
-Three skills available — trigger by typing the skill name or describing the task:
+Five skills available — trigger by typing the skill name or describing the task:
 
   verifying            Trace any statement back to whitelisted primary sources.
                        Triggers: \"verify X\", \"is this true\", \"find the original source\".
@@ -41,6 +41,12 @@ Three skills available — trigger by typing the skill name or describing the ta
                        - medium   10-15p analysis, 3-8 charts, half-day budget
                        - heavy    Flagship 15k+ word report, 20-35+ charts, multi-LLM optional
                        Triggers: \"research report\", \"投研报告\", \"深度分析\", \"5-page memo\".
+
+  local-vault          Build and query a local Markdown knowledge base.
+                       Triggers: \"整理我的资料库\", \"convert these files to markdown for AI\".
+
+  ai-team-lead         Bring in other AIs (Codex, Gemini, DeepSeek), split a job, check quotas.
+                       Triggers: \"ask Codex to review this\", \"让 Codex 审一下\", \"/ai-team-lead\".
 
 After triggering analyst-research without specifying a mode, the skill will
 present the three options and let you pick. If your trigger message contains

@@ -6,6 +6,16 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-17
+
+### Added
+
+- New skill `ai-team-lead`: the AI you call it from becomes the lead, checks how much quota each of your plans has left, splits the job across Claude, Codex, Gemini and DeepSeek, and verifies what comes back. You agree to one table before a multi-step job starts. Needs macOS and at least one more AI signed in on your computer. It only calls another AI when you ask for one or agree to a plan, except for a weekly checkup on first use, which announces itself and uses a little quota ("skip the checkup" skips it). Content you hand over is sent to that AI's company. Built on [agent-cast](https://github.com/KKKKhazix/khazix-skills) (MIT). Source: [genli-ai/ai-team-lead](https://github.com/genli-ai/ai-team-lead).
+
+### Changed
+
+- The session-start message now lists all five skills, and no longer names an old version.
+
 ## [1.7.1] - 2026-06-09
 
 ### Fixed
@@ -254,6 +264,16 @@ If you had `light-research` installed via this plugin marketplace at v0.5.0, upg
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
 ## [未发布]
+
+## [1.8.0] - 2026-12-17
+
+### 新增
+
+- 新 skill `ai-team-lead`：你在哪家 AI 里调用，哪家就当总工程师。先看各家额度还剩多少，再把活分给 Claude、Codex、Gemini、DeepSeek，检查过再交给你。多步任务开工前给你看一张分工表，点一次头就行。需要 macOS，电脑上至少再登录一家 AI。只有你点名或同意分工后才会请别家，唯一的例外是每周第一次用时的体检：它说一声就开始，会用掉一点额度，说“这次先别体检”可以跳过。交给哪家做，内容就会发给哪家。基于 [agent-cast](https://github.com/KKKKhazix/khazix-skills)（MIT）。源码：[genli-ai/ai-team-lead](https://github.com/genli-ai/ai-team-lead)。
+
+### 变更
+
+- 会话开始时的提示现在列出全部五个 skill，不再写旧版本号。
 
 ## [1.7.1] - 2026-06-09
 

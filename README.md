@@ -14,6 +14,7 @@ A collection of Claude Skills covering the full **market / equity / industry res
 | [topic-brief](skills/topic-brief/) | Generate a thematic observation briefing (HTML, paste-into-WeChat-ready) for any subject (region / industry / issue / institution) | "做一份 XX 观察" / "generate a briefing on Y" / "/topic-brief" |
 | [analyst-research](skills/analyst-research/) | Three-mode end-to-end research workflow. User picks scope at trigger: **light** (4-5 page memo, 0 charts, ~15 min), **medium** (12-15p topic analysis, 6-10 charts, ~1 h), or **heavy** (flagship 30-40p / 15k+ word report, 25-35+ charts, ~2-3 h, full multi-stage workflow: framing → sourcing → analysis → drafting → review, multi-LLM optional). Reports default to English; the AI replies in the user's chat language. Battle-tested on the Saudi Vision 2030 deep-dive. | "research report" / "投研报告" / "深度分析" / "做研报" / "5-page memo" / "/analyst-research" |
 | [local-vault](skills/local-vault/) | Build & query a local Markdown knowledge base: convert PDF / Office / images / code into retrieval-friendly Markdown (local-first, cloud OCR fallback), then answer questions over the vault with retrieval discipline (coverage self-checks, lossy-content flags, MOC proposals) | "build/sync my local knowledge base" / "convert these files to markdown for AI" / "整理我的资料库" / "本地知识库" |
+| [ai-team-lead](skills/ai-team-lead/) | Put one AI in charge of the others. It checks how much quota each of your plans has left, splits the job across Claude, Codex, Gemini and DeepSeek, and verifies what comes back. Needs macOS and at least one more AI signed in on your computer ([setup](https://github.com/genli-ai/ai-team-lead/blob/main/docs/INSTALL.md)); its guides are in Chinese. Standalone repo: [genli-ai/ai-team-lead](https://github.com/genli-ai/ai-team-lead) | "ask Codex to review this" / "have Gemini search" / "让 Codex 审一下" / "各家额度还剩多少" / "/ai-team-lead" |
 
 > The list grows with each release. Full change history in [CHANGELOG.md](CHANGELOG.md).
 
@@ -33,6 +34,8 @@ Future updates in one command:
 ```text
 /plugin update market-research-skills@market-research-skills
 ```
+
+Updates are not automatic by default. To get them without asking, open `/plugin` → **Marketplaces** → this marketplace, and turn on auto-update.
 
 ### Option 2 — Clone the entire repo to `~/.claude/skills/` (works for Claude Desktop / other LLM terminals)
 
@@ -125,6 +128,8 @@ market-research-skills/
     └── <skill-name>.zip            # Easy to copy and share directly
 ```
 
+`skills/ai-team-lead/` is copied from [its own repository](https://github.com/genli-ai/ai-team-lead); change it there, not here.
+
 Every skill must have a `SKILL.md` (English, canonical, loaded by LLMs) whose frontmatter contains at minimum:
 
 ```yaml
@@ -182,6 +187,7 @@ The `releases/` folder is `.gitignored` — the repo does not store binary artif
 | [topic-brief](skills/topic-brief/) | 主题观察简报生成器：为任意主题（区域 / 行业 / 议题 / 机构）产出可粘贴公众号的 HTML 简报 | 「做一份 XX 观察 / 简报」「`/topic-brief`」 |
 | [analyst-research](skills/analyst-research/) | 三档端到端研究工作流。用户触发时选档：**light**（4-5 页备忘、0 图、约 15 分钟）/ **medium**（12-15 页主题分析、6-10 图、约 1 小时）/ **heavy**（30-40 页 / 1.5 万字+ 旗舰报告、25-35+ 图、约 2-3 小时、完整多阶段工作流：框定 → 取数 → 分析 → 起草 → 复盘、可选多 LLM 协作）。报告默认英文，AI 按用户聊天语言回复。已在沙特 Vision 2030 深度报告项目跑通。 | 「写研报」「投研报告」「深度分析」「主题分析」「5 页 memo」「`/analyst-research`」 |
 | [local-vault](skills/local-vault/) | 本地 Markdown 知识库：把 PDF / Office / 图片 / 代码转成带检索 frontmatter 的 Markdown（本地优先、云端 OCR 兜底），再基于 vault 负责任地回答问题（覆盖度自检、有损内容标注、MOC 沉淀） | 「整理我的资料库」「把文件转成 md 给 AI 读」「本地知识库」「读我的本地 vault 回答」 |
+| [ai-team-lead](skills/ai-team-lead/) | 你的 AI 总工程师：先看各家额度还剩多少，再把活分给 Claude、Codex、Gemini、DeepSeek，检查过再交给你。需要 macOS，电脑上至少再登录一家 AI（[安装步骤](https://github.com/genli-ai/ai-team-lead/blob/main/docs/INSTALL.md)）。独立仓库：[genli-ai/ai-team-lead](https://github.com/genli-ai/ai-team-lead) | 「让 Codex 审一下」「让 Gemini 搜一下」「各家额度还剩多少」「`/ai-team-lead`」 |
 
 > 列表会随版本更新。完整变更见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -201,6 +207,8 @@ The `releases/` folder is `.gitignored` — the repo does not store binary artif
 ```text
 /plugin update market-research-skills@market-research-skills
 ```
+
+默认不会自动更新。想自动收到新版，在 `/plugin` → **Marketplaces** 里选中本 marketplace，打开 auto-update。
 
 ### 方式二：整体克隆到 ~/.claude/skills/（适合 Claude Desktop / 其他 LLM 终端）
 
@@ -292,6 +300,8 @@ market-research-skills/
 └── releases/                       # 本地生成的 .zip 产物（.gitignored）
     └── <skill-name>.zip            # 方便你直接拷贝发给别人
 ```
+
+`skills/ai-team-lead/` 从[它自己的仓库](https://github.com/genli-ai/ai-team-lead)复制过来，要改去那边改。
 
 每个 skill 必须有一个 `SKILL.md`（英文权威版，被 LLM 加载），文件顶部 frontmatter 至少包含：
 

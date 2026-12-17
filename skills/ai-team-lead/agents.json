@@ -1,0 +1,19 @@
+[
+  {
+    "id": "codex",
+    "short": "GPT",
+    "name": "Codex（OpenAI 的 GPT）",
+    "kind": "codex",
+    "find": [
+      "codex"
+    ],
+    "paths": [
+      "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "~/AppData/Roaming/npm/codex.cmd"
+    ],
+    "tested": "2026-12 在 macOS 上实测过",
+    "login": [
+      "login"
+    ]
+  }
+]
