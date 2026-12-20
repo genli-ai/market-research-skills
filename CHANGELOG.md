@@ -6,6 +6,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-20
+
+### Changed
+
+- `ai-team-lead`: three added sentences on handing work over. When another AI is asked to make changes, the task now says which files it may edit and what evidence to return. Tasks sent to DeepSeek and Gemini end with a request to list anything uncertain instead of guessing. An independent opinion always starts a fresh session.
+
 ## [1.8.1] - 2026-12-17
 
 ### Fixed
@@ -275,6 +281,12 @@ If you had `light-research` installed via this plugin marketplace at v0.5.0, upg
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
 ## [未发布]
+
+## [1.8.2] - 2026-12-20
+
+### 变更
+
+- `ai-team-lead`：交代任务时多了三句话。请别的 AI 动手改时，写明能改哪些文件、交回什么证据。发给 DeepSeek 和 Gemini 的任务，末尾请它把拿不准的单独列出来，不要猜。请别人独立判断时一定开新会话。
 
 ## [1.8.1] - 2026-12-17
 
