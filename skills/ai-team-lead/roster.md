@@ -1,4 +1,4 @@
-模板版本：6
+模板版本：7
 
 # 名册：什么事请谁
 
@@ -22,7 +22,8 @@
 | 搜英文资料、搜全球网页 | Gemini | `gemini-4-hydrogen-medium`（实测 2026-12-17） | 型号名里已经带了 | `ask_gemini.py ask … --search` | 用 Google 搜，给出原网址；一次约 30 秒、约 2% 的周额度（实测 2026-12-17） |
 | 写中文：开头、短文、换一种写法 | Gemini | `gemini-4-hydrogen-high`（实测 2026-12-17） | 型号名里已经带了 | `ask_gemini.py ask …` | 中文写作（未验证） |
 | 搜中文资料 | DeepSeek | `deepseek-flash`（官方 2026-12-15） | `low` | `ask_api.py ask deepseek … --search` | 会自己换几种搜法，给出处（实测 2026-12-15） |
-| 润色中文 | DeepSeek | `deepseek-flash`（官方 2026-12-15） | `low` | `ask_api.py ask deepseek …` | 中文表达（未验证） |
+| 润色中文：两家各出一版，这是其一 | Gemini | `gemini-4-hydrogen-high`（实测 2026-12-17） | 型号名里已经带了 | `ask_gemini.py ask …` | 改写一句约 1% 的周额度（实测 2026-12-17）；中文表达（未验证） |
+| 润色中文：两家各出一版，这是其二 | DeepSeek | `deepseek-flash`（官方 2026-12-15） | `low` | `ask_api.py ask deepseek …` | 中文表达（未验证） |
 | 长文、难的改写 | DeepSeek | `deepseek-v4-pro`（官方 2026-12-15） | `high` | 同上，加 `--model deepseek-v4-pro` | 单价比 flash 高（官方 2026-12-15）；是不是更好（未验证） |
 
 ## 总工程师不是 Claude 时
@@ -36,6 +37,7 @@
 | 边界清楚的、批量的代码 | 你自己或你的子代理 | `ask_claude.py work --model sonnet` |
 | 审改动、挑方案的毛病 | `ask_claude.py review`、`check`，`--model fable`；Claude 写的你自己审 | Claude 写的照表请 Codex；Codex 写的请 Claude |
 | 搜英文资料、写中文 | 照表请 Gemini | 你自己 |
+| 润色中文 | 照表请 Gemini 和 DeepSeek | 你自己出一版，再请 DeepSeek 出一版 |
 | 表里写“Claude 子代理”的：搜代码、读网页、不发给别家的复审 | 你自己的子代理，没有就新开一个会话或自己做 | 同左 |
 
 下面的档位同理：`fable` 那一列是总工程师的活，换成你自己那家最强的型号；审查换成没写的那一家最强的。你现在的型号不是自己那家最强的，就请用户在你这个工具里换，不要请用户换成 `fable`。

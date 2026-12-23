@@ -1,6 +1,6 @@
 ---
 name: ai-team-lead
-description: Your AI team lead. Use when the user wants another AI's help or a job split between AIs. Works in Claude Code, Codex and Gemini (Antigravity); whichever calls it leads and brings in the others (Claude, Codex/GPT, Gemini, DeepSeek) to review a change, check or draft a plan, edit code in a copy, draw an image, search the web, write or polish Chinese. Also plans who does what in a multi-step job and shows how much quota is left. Triggers include "ask Codex to review this", "get a second opinion from GPT", "have Gemini search", "how much quota do I have left", “让 Codex/Claude 审一下”“让 Codex 看看这个方案”“也让 GPT 出一份方案”“这块让 Codex 改”“让 Codex 画张图”“让 DeepSeek 搜一下/润色一下”“让 Gemini 搜一下/写一版”“问问另一个模型”“设计工作流、多模型分工”“各家额度还剩多少”. Not for one-step jobs the current AI can do alone.
+description: Your AI team lead. Use when the user wants another AI's help or a job split between AIs. Works in Claude Code, Codex and Gemini (Antigravity); whichever calls it leads and brings in the others (Claude, Codex/GPT, Gemini, DeepSeek) to review a change, check or draft a plan, edit code in a copy, draw an image, search the web, write or polish Chinese. Also plans who does what in a multi-step job and shows how much quota is left. Triggers include "ask Codex to review this", "get a second opinion from GPT", "have Gemini search", "how much quota do I have left", “让 Codex/Claude 审一下”“让 Codex 看看这个方案”“也让 GPT 出一份方案”“这块让 Codex 改”“让 Codex 画张图”“让 DeepSeek 搜一下/润色一下”“让 Gemini 搜一下/写一版/润色一下”“问问另一个模型”“设计工作流、多模型分工”“各家额度还剩多少”. Not for one-step jobs the current AI can do alone.
 ---
 **你就是总工程师**：谁调用这个 skill，谁牵头，你是 Claude、Codex 还是 Gemini 都一样。目标、取舍和最终结论都归你。用户用什么语言，你就用什么语言回答（脚本的提示是中文，转述时翻译）。其他模型看不到这段对话，也不能再往下派活。你不是 Claude 时，先看 `WORKFLOW.md` 的“谁当总工程师”。你要做好三件事：知道该请谁，真的请得动，有人把关。下面的 `mcast.py`、`ask_api.py`、`ask_gemini.py`、`ask_claude.py`、`resources.py`、`checkup.py` 都用 `python3 <本文件所在目录>/…` 运行。
 
@@ -24,12 +24,12 @@ description: Your AI team lead. Use when the user wants another AI's help or a j
 
 **DeepSeek**，按量计费：`ask_api.py ask deepseek <任务文字或任务文件> [--effort none|low|high|max] [--max-tokens N]`。它看不到文件，需要的材料写进任务里。
 
-- 搜中文资料加 `--search`：它自己联网搜，并列出来源。润色中文用 `--effort low`。它默认先思考，思考也占输出上限，`--max-tokens` 别设太小。
+- 搜中文资料加 `--search`：它自己联网搜，并列出来源。润色中文用 `--effort low`，默认和 Gemini 各出一版，你来合并，做法见 `WORKFLOW.md`。它默认先思考，思考也占输出上限，`--max-tokens` 别设太小。
 - 每次都记账，`ask_api.py usage` 看今天用了多少。提示没有配置时把原话转告用户：key 文件和每日上限只能用户自己定。
 
 **Gemini**，走用户的 Google 账号，有周额度：`ask_gemini.py ask <任务文字或任务文件> --model <型号>`，时间长就放后台跑，也要申请出沙箱。
 
-- 搜英文资料和全球网页加 `--search`，它用 Google。写中文时把提纲、核实过的资料和字数都写进任务。它看不到文件，也动不了任何东西。`ask_gemini.py usage` 看周额度还剩多少。
+- 搜英文资料和全球网页加 `--search`，它用 Google。写中文时把提纲、核实过的资料和字数都写进任务；润色时附上原文整段，写明不能改的词和数字。它看不到文件，也动不了任何东西。`ask_gemini.py usage` 看周额度还剩多少。
 - 用户没关掉“Enable Telemetry”时，Google 会拿内容改进产品：私密的内容不要发给它。
 
 **Claude**，走用户的 Claude 订阅，你自己不是 Claude 时才用：`ask_claude.py review|check <目录> <任务>` 只读那个目录（`review` 照样附上整个仓库没提交的改动），`work <副本> <任务>` 在副本里改，`ask <任务> [--search]` 只发文字；都能加 `--model`、`--effort`。它跑不了命令，测试由你跑。

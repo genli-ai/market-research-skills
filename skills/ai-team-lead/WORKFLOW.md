@@ -31,10 +31,10 @@
 | | 请一次 | 多步分工 |
 |---|---|---|
 | **写代码** | 改完让 Codex 看一遍；方案拿不准，Claude 和 Codex 各出一份 | 做一个新功能：Claude 定方案、拆任务 → Codex 挑风险 → Claude 家的模型写 → Codex 审 → Claude 合并、跑测试 |
-| **写文章** | DeepSeek 搜中文资料，Gemini 搜英文资料；Gemini 写一版开头来比；DeepSeek 润色中文；Codex 给论点挑刺 | 写一篇公众号：DeepSeek 和 Gemini 分头搜资料 → Claude 核对资料、列提纲 → Gemini 照提纲和资料写初稿 → Codex 挑刺 → Claude 核对事实后定稿 |
-| **日常任务** | 查资料做决定；看一份合同或报告哪里不对；画一张图；把邮件改得体 | 选一款工具：DeepSeek 搜中文评价，Gemini 搜英文资料 → Claude 汇总成对比表 → Codex 专挑反面理由 → Claude 给建议。做一条短视频：Claude 写脚本 → DeepSeek 润色旁白 → Codex 画配图 → Claude 用 `hyperframes` 合成（装了才行） |
+| **写文章** | DeepSeek 搜中文资料，Gemini 搜英文资料；Gemini 写一版开头来比；Gemini 和 DeepSeek 各润色一版，Claude 合并；Codex 给论点挑刺 | 写一篇公众号：DeepSeek 和 Gemini 分头搜资料 → Claude 核对资料、列提纲 → Gemini 照提纲和资料写初稿 → Codex 挑刺 → Claude 核对事实后定稿 |
+| **日常任务** | 查资料做决定；看一份合同或报告哪里不对；画一张图；把邮件改得体 | 选一款工具：DeepSeek 搜中文评价，Gemini 搜英文资料 → Claude 汇总成对比表 → Codex 专挑反面理由 → Claude 给建议。做一条短视频：Claude 写脚本 → Gemini 和 DeepSeek 各润色一版旁白 → Codex 画配图 → Claude 用 `hyperframes` 合成（装了才行） |
 
-没装 Gemini 时：英文资料请 Codex 搜，初稿由 Claude 写。
+没装 Gemini 时：英文资料请 Codex 搜，初稿由 Claude 写，润色只请 DeepSeek。
 
 这些是起点，不是固定答案：按这次任务和名册来调。日常任务可能比写代码还复杂，同样照多步分工来。核对事实和数字的出处，用专门做核查的 skill（装了 `verifying` 就用它），或者你自己查一手来源。
 
@@ -97,7 +97,7 @@
   3. `mcast.py workspace diff <副本>`，逐处看它改了什么。要它接着改：`run work <副本> <任务> --resume <会话 ID> --allow-dirty`。
   4. 满意就 `mcast.py workspace merge <副本>`，然后在项目里跑测试；不满意就 `mcast.py workspace drop <副本>`。合并不会替用户提交；它说“没有合并”时，照它说的原因告诉用户，副本还在。
 - **请 Gemini 写**：它看不到项目和对话，把提纲、核实过的资料、读者是谁、字数都写进任务。它多写出来的事实和数字，一律当作没有出处。
-- **润色**：把原文整段发过去，写明不能改的词和数字。拿回来后逐段对照原文，改错意思的段用原文。
+- **润色**：同一份原文分别发给 Gemini 和 DeepSeek，写明不能改的词和数字，不让它们看到对方的稿子。拿回来后逐段对照原文，每段选更好的一版，改错意思的段用原文；最后通读一遍，让语气前后一致，并告诉用户主要采用了谁的。用户点名一家，或只有一家可用、额度够，就只请那一家，并说明。
 - **合并由你做**：把各步产出合成最终结果的只能是你。
 
 ## 第四步：核实和交代

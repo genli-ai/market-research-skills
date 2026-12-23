@@ -6,6 +6,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [1.8.3] - 2026-12-23
+
+### Changed
+
+- `ai-team-lead`: Chinese polishing now goes to both Gemini and DeepSeek. Each writes its own version without seeing the other's. The lead compares them with the original paragraph by paragraph, keeps the better one, and says whose version it mostly used. If you name one, or only one is available, only that one is asked. The roster template is now version 7.
+
 ## [1.8.2] - 2026-12-20
 
 ### Changed
@@ -281,6 +287,12 @@ If you had `light-research` installed via this plugin marketplace at v0.5.0, upg
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
 ## [未发布]
+
+## [1.8.3] - 2026-12-23
+
+### 变更
+
+- `ai-team-lead`：润色中文改成 Gemini 和 DeepSeek 各出一版，互相看不到对方的稿子。总工程师逐段对照原文，挑好的合并，并说明主要采用了谁的。你点名一家，或只有一家可用时，只请那一家。名册模板升到第 7 版。
 
 ## [1.8.2] - 2026-12-20
 
